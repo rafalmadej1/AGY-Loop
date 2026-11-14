@@ -1,9 +1,9 @@
 ---
-name: claudex-route
+name: agy-loop-route
 description: "Recommend a model and a scoped handoff for a task in Claude Code or Codex. Use when choosing who should handle a task, seeking a second opinion, getting unstuck, or delegating focused work; execute one handoff when requested."
 ---
 
-# Claudex Route
+# AGY-Loop Route
 
 Choose a useful next step for the task: keep it with the current agent, obtain a second opinion, investigate a blocker, or delegate a bounded piece of work. Give a brief recommendation before any requested execution. This skill is self-contained and does not start AGY Loop, require a formal plan, or create review logs.
 

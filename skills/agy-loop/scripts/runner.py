@@ -374,7 +374,7 @@ def run(args) -> int:
     if root == repo or repo in root.parents:
         raise RunError("Keep run artifacts outside the target checkout so they do not contaminate its diff.")
     root.mkdir(parents=True, exist_ok=True)
-    run_dir = Path(tempfile.mkdtemp(prefix="claudex-", dir=root))
+    run_dir = Path(tempfile.mkdtemp(prefix="agy-loop-", dir=root))
     record = {"status": "running", "mode": args.mode, "provider": provider, "roles": roles,
               "repo": str(repo), "plan": str(plan), "plan_sha256": digest(plan_body),
               "requested_model": args.model, "requested_effort": args.effort,

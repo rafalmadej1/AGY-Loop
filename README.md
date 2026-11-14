@@ -7,11 +7,11 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 </div>
 
-This repository contains separate skills for choosing a model, making a one-off handoff, and running a complete development workflow. The main AGY Loop workflow uses Antigravity with a fixed Gemini/Claude role pairing. Standalone Claude Code/Codex compatibility commands remain available; **Claudex Route is independent of AGY Loop**.
+This repository contains separate skills for choosing a model, making a one-off handoff, and running a complete development workflow. The main AGY Loop workflow uses Antigravity with a fixed Gemini/Claude role pairing. Standalone Claude Code/Codex compatibility commands remain available; **AGY-Loop Route is independent of AGY Loop**.
 
 | Skill | Use it for | Dependencies |
 |---|---|---|
-| [`claudex-route`](skills/claudex-route/SKILL.md) | A model recommendation or one scoped handoff | Self-contained; selected CLI needed only for delegation |
+| [`agy-loop-route`](skills/agy-loop-route/SKILL.md) | A model recommendation or one scoped handoff | Self-contained; selected CLI needed only for delegation |
 | [`agy-loop`](skills/agy-loop/SKILL.md) | Antigravity planning, independent plan approval, and one-change-at-a-time implementation/review | Antigravity with the specified models |
 | [`codex-review`](skills/codex-review/SKILL.md) | Legacy Claude Code/Codex CLI plan-review compatibility command | Shared CLI runner, Claude Code, and Codex |
 | [`codex-build`](skills/codex-build/SKILL.md) | Legacy Claude Code/Codex CLI build compatibility command | Shared CLI runner, Claude Code, and Codex |
@@ -31,19 +31,19 @@ The plan must name every file and function to edit, specify the expected output/
 
 Use the required model and thinking mode at every stage. If Antigravity cannot select or verify one, stop and report the blocker; do not silently substitute another model, mode, provider, or CLI.
 
-## Claudex Route: standalone task routing
+## AGY-Loop Route: standalone task routing
 
-Use [`claudex-route`](skills/claudex-route/SKILL.md) when you want help choosing who should handle a task. It recommends a model and a role with a short reason: stay with the current agent, get a second opinion on a plan or implementation, investigate a blocker, or delegate a bounded task. It can perform one handoff when requested. Recommendations alone do not launch another model or authorize edits.
+Use [`agy-loop-route`](skills/agy-loop-route/SKILL.md) when you want help choosing who should handle a task. It recommends a model and a role with a short reason: stay with the current agent, get a second opinion on a plan or implementation, investigate a blocker, or delegate a bounded task. It can perform one handoff when requested. Recommendations alone do not launch another model or authorize edits.
 
 ```text
-claudex-route: Who should handle this CSV import feature? Prioritize cost.
-claudex-route: Recommend a second opinion on this plan before we build.
-claudex-route: Pick a suitable model and have it diagnose this failing test read-only.
+agy-loop-route: Who should handle this CSV import feature? Prioritize cost.
+agy-loop-route: Recommend a second opinion on this plan before we build.
+agy-loop-route: Pick a suitable model and have it diagnose this failing test read-only.
 ```
 
 For example, Luna may suit a focused fixture-generation task, Sol a bounded implementation, and Astra or Fable a difficult review. These are task-fit recommendations, not a fixed ranking; available models, context, verification, and current pricing matter. Staying with your current model is a valid result. Route is a self-contained instruction skill with no Python dependency; a delegated run requires the selected CLI and account access. It does not use the full loop's approval-binding runner.
 
-Claudex Route runs independently. Use **AGY Loop** when you want repeated plan review, implementation, and independent inspection.
+AGY-Loop Route runs independently. Use **AGY Loop** when you want repeated plan review, implementation, and independent inspection.
 
 ## The AGY Loop workflow
 
@@ -82,15 +82,15 @@ Antigravity must provide the specified models and thinking modes for the full AG
 /plugin install agy-loop@agy-loop
 ```
 
-Use `/agy-loop:claudex-route` for a lightweight recommendation or one-off handoff. The packaged `codex-review` and `codex-build` skills are legacy CLI compatibility commands. Run the main `agy-loop` workflow from Antigravity after installing it as a workspace skill. Enable marketplace auto-update in the plugin menu if desired.
+Use `/agy-loop:agy-loop-route` for a lightweight recommendation or one-off handoff. The packaged `codex-review` and `codex-build` skills are legacy CLI compatibility commands. Run the main `agy-loop` workflow from Antigravity after installing it as a workspace skill. Enable marketplace auto-update in the plugin menu if desired.
 
 ### Antigravity, Codex, or manual skill installation
 
-Clone this repository and copy the skill directories you need. The legacy compatibility commands share the CLI runtime inside `agy-loop`; copying an alias alone is insufficient. `claudex-route` can also be installed on its own.
+Clone this repository and copy the skill directories you need. The legacy compatibility commands share the CLI runtime inside `agy-loop`; copying an alias alone is insufficient. `agy-loop-route` can also be installed on its own.
 
 For Antigravity, install `skills/agy-loop/` as a workspace skill under `.agent/skills/agy-loop/` so its `SKILL.md` and `references/` are available to the planner and developer. Keep `.agent` instructions and available skills in scope for the planner's required inventory.
 
-To install **only Claudex Route**, copy `skills/claudex-route/` into `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. No other skill from this repository is required. The commands below install the complete collection into both hosts.
+To install **only AGY-Loop Route**, copy `skills/agy-loop-route/` into `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. No other skill from this repository is required. The commands below install the complete collection into both hosts.
 
 ```bash
 # macOS / Linux — run from this repository
@@ -112,7 +112,7 @@ Copy-Item -Recurse -Force skills\* "$env:USERPROFILE\.agents\skills\"
 Copy-Item -Recurse -Force skills\* "$env:USERPROFILE\.claude\skills\"
 ```
 
-Open a new Antigravity session to pick up the skill and invoke `agy-loop` for the full workflow. In Codex, invoke `$claudex-route` or the explicit compatibility commands; in Claude Code, invoke `/claudex-route` or those compatibility commands. Updates are `git pull` and re-copy. A `.codex-plugin/plugin.json` is also supplied for Codex plugin packaging; manual skill installation does not require adding a marketplace.
+Open a new Antigravity session to pick up the skill and invoke `agy-loop` for the full workflow. In Codex, invoke `$agy-loop-route` or the explicit compatibility commands; in Claude Code, invoke `/agy-loop-route` or those compatibility commands. Updates are `git pull` and re-copy. A `.codex-plugin/plugin.json` is also supplied for Codex plugin packaging; manual skill installation does not require adding a marketplace.
 
 ### Examples
 

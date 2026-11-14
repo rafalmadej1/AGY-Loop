@@ -8,7 +8,7 @@
     {
       "name": "agy-loop",
       "source": "./",
-      "description": "Claudex Route model routing, legacy Claude Code/Codex CLI compatibility skills, and the Antigravity-based AGY Loop workflow."
+      "description": "AGY-Loop Route model routing, legacy Claude Code/Codex CLI compatibility skills, and the Antigravity-based AGY Loop workflow."
     }
   ]
 }
