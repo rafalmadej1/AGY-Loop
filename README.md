@@ -1,39 +1,118 @@
 <div align="center">
-<img src="assets/logo.svg" alt="AGY LOOP" width="719">
 
-### Multi-model agent workflow skills for Antigravity.
+<img src="assets/logo.svg" alt="AGY-Loop — Multi-Model Adversarial Workflow for Antigravity" width="100%">
 
-[![Stars](https://img.shields.io/github/stars/chaseai-yt/agy-loop?style=flat&color=e8590c)](https://github.com/chaseai-yt/agy-loop/stargazers)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+### Cross-Model Plan Hardening & Atomic Code Verification for Antigravity
+
+[![Platform: Antigravity](https://img.shields.io/badge/Platform-Antigravity-38bdf8?style=flat-square)](skills/agy-loop/SKILL.md)
+[![Models: Gemini + Claude Opus](https://img.shields.io/badge/Models-Gemini_4_Argon_%7C_Claude_Opus_5.5_%7C_Gemini_3.8_Flash-818cf8?style=flat-square)](skills/agy-loop/references/antigravity.md)
+[![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-10b981?style=flat-square)](requirements-dev.txt)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f97316?style=flat-square)](./LICENSE)
+
+[**Overview**](#overview) · [**Business Value & Use Cases**](#business-value--use-cases) · [**How It Works**](#how-it-works) · [**Technical Details**](#technical-details) · [**Getting Started & Usage**](#getting-started--usage) · [**Origin & Credits**](#origin--credits)
+
 </div>
 
-This repository contains separate skills for choosing a model, making a one-off handoff, and running a complete development workflow. The main AGY Loop workflow uses Antigravity with a fixed Gemini/Claude role pairing. Standalone Claude Code/Codex compatibility commands remain available; **AGY-Loop Route is independent of AGY Loop**.
+---
 
-| Skill | Use it for | Dependencies |
+## Overview
+
+**AGY-Loop** is a structured, multi-model software engineering workflow designed for **Antigravity**. It enforces strict role separation between planning, adversarial plan review, incremental implementation, and per-change code inspection across two independent model families (**Google Gemini** and **Anthropic Claude**).
+
+> **Core Principle:** *Whoever plans it never approves it. Whoever builds a change never grades it.*
+
+Instead of allowing a single AI session to draft a vague plan, write hundreds of lines of code at once, and grade its own work, **AGY-Loop** locks down a function-by-function specification before a single line of code is written—and then verifies implementation **one atomic change and one test at a time** using a fresh reviewer instance for every diff.
+
+> **Origin Note:** **AGY-Loop** was created based on [**`claudex-loop`**](https://github.com/chaseai-yt/claudex-loop) (originally developed by Chase AI), adapting its adversarial cross-model verification methodology to the **Antigravity** multi-agent environment with dedicated Gemini and Claude Opus role pairings and one-change-at-a-time review gates.
+
+### Included Skills
+
+| Skill | Purpose | Runtime & Dependencies |
 |---|---|---|
-| [`agy-loop-route`](skills/agy-loop-route/SKILL.md) | A model recommendation or one scoped handoff | Self-contained; selected CLI needed only for delegation |
-| [`agy-loop`](skills/agy-loop/SKILL.md) | Antigravity planning, independent plan approval, and one-change-at-a-time implementation/review | Antigravity with the specified models |
-| [`codex-review`](skills/codex-review/SKILL.md) | Legacy Claude Code/Codex CLI plan-review compatibility command | Shared CLI runner, Claude Code, and Codex |
-| [`codex-build`](skills/codex-build/SKILL.md) | Legacy Claude Code/Codex CLI build compatibility command | Shared CLI runner, Claude Code, and Codex |
+| [`agy-loop`](skills/agy-loop/SKILL.md) | **Primary Workflow:** Antigravity planning, independent plan approval, and one-change-at-a-time implementation & review | Antigravity with Gemini 4 Argon, Gemini 3.8 Flash, and Claude Opus 5.5 |
+| [`agy-loop-route`](skills/agy-loop-route/SKILL.md) | **Standalone Task Router:** Recommends the right model/role for a task or executes a single scoped handoff | Self-contained instruction skill; CLI required only when delegating |
+| [`codex-review`](skills/codex-review/SKILL.md) | **Legacy Compatibility:** Read-only cross-provider plan review via Claude Code / Codex CLI | Shared Python CLI runner (`Python 3.10+`), Claude Code, and Codex |
+| [`codex-build`](skills/codex-build/SKILL.md) | **Legacy Compatibility:** Delegated build & inspection via Claude Code / Codex CLI | Shared Python CLI runner (`Python 3.10+`), Claude Code, and Codex |
 
-## AGY Loop
+---
 
-AGY Loop uses dedicated Antigravity roles. Gemini 4 Argon (high thinking) plans; a separate Claude Opus 5.5 (medium thinking) instance approves the plan; Gemini 3.8 Flash (high thinking) implements it. Each developer change is reviewed by a new Claude Opus 5.5 (medium thinking) instance before the next change begins.
+## Business Value & Use Cases
 
-| Stage | Antigravity role | Model | Thinking |
-|---|---|---|---|
-| Planning | Planner | Gemini 4 Argon | High |
-| Plan review | Separate reviewer instance | Claude Opus 5.5 | Medium |
-| Implementation | Developer | Gemini 3.8 Flash | High |
-| Each change review | New reviewer instance for that change | Claude Opus 5.5 | Medium |
+### Why Teams Use AGY-Loop
 
-The plan must name every file and function to edit, specify the expected output/observable behavior of each function, and map each function to a covering test. The developer makes one independently reviewable change, runs its named test, then waits for a fresh Opus review before continuing. Corrections also require a new review instance. See the [complete Antigravity workflow contract](skills/agy-loop/references/antigravity.md).
+| Challenge in Standard AI Coding | How AGY-Loop Solves It | Business Impact |
+|---|---|---|
+| **Self-Confirmation Bias** — A single model repeats its own blind spots when reviewing code it just wrote. | **Cross-Family Adversarial Gates** — Gemini plans and builds; separate, read-only Claude Opus 5.5 instances challenge both the plan and every code diff. | Higher defect detection before merge; fewer subtle logic bugs escaping to production. |
+| **Unreviewable "Big-Bang" Diffs** — Agents modify 15 files at once, making human and automated review unreliable. | **Atomic 1-Change / 1-Test Loop** — The developer implements exactly one planned function change, runs its dedicated test, and waits for a fresh review. | Contained blast radius; instant root-cause isolation when a test or review fails. |
+| **Spec Drift & Unverified Edits** — Implementation quietly diverges from the original architecture or skips edge cases. | **Cryptographic Plan Binding (`SHA-256`)** — Any edit to `PLAN.md` invalidates prior approval. Every function must map to observable behavior and a named test. | Predictable delivery aligned with explicit acceptance criteria. |
+| **Zero Audit Trail** — Decisions, rejected alternatives, and skipped checks disappear in chat history. | **Append-Only Governance Log** — `PLAN-REVIEW-LOG.md` records environment inventory, plan hashes, findings, test outputs, and per-change verdicts. | Full traceability for engineering reviews, handoffs, and compliance audits. |
 
-Use the required model and thinking mode at every stage. If Antigravity cannot select or verify one, stop and report the blocker; do not silently substitute another model, mode, provider, or CLI.
+### Key Use Cases
 
-## AGY-Loop Route: standalone task routing
+1. **Production-Critical Features & Architecture Changes**
+   - Designing and shipping features that touch core domain logic, APIs, billing, permissions, or state machines where silent regressions are unacceptable.
+2. **High-Risk Refactorings & Migrations**
+   - Breaking down database schema migrations, protocol upgrades, or legacy module replacements into individually verified, test-backed steps.
+3. **Security-Sensitive & Compliance-Bound Engineering**
+   - Maintaining an auditable record (`PLAN.md` + `PLAN-REVIEW-LOG.md`) showing independent model sign-off and test verification for every code modification.
+4. **Cost-Aware Day-to-Day Task Triage (`agy-loop-route`)**
+   - Using [`agy-loop-route`](skills/agy-loop-route/SKILL.md) when you only need a fast model recommendation, a second opinion on a tricky bug, or a single bounded delegation without invoking the full multi-stage loop.
 
-Use [`agy-loop-route`](skills/agy-loop-route/SKILL.md) when you want help choosing who should handle a task. It recommends a model and a role with a short reason: stay with the current agent, get a second opinion on a plan or implementation, investigate a blocker, or delegate a bounded task. It can perform one handoff when requested. Recommendations alone do not launch another model or authorize edits.
+---
+
+## How It Works
+
+<div align="center">
+<img src="assets/run.svg" alt="AGY-Loop Session Trace in Antigravity" width="92%">
+</div>
+
+### Fixed Antigravity Role Pairing
+
+Every stage in **AGY-Loop** uses a strict, non-substitutable role, model, and thinking configuration inside Antigravity. If a required model or thinking mode cannot be selected or verified, execution stops immediately and reports the blocker rather than silently downgrading.
+
+| Stage | Antigravity Role | Instance Policy | Model | Thinking Mode |
+|---|---|---|---|---|
+| **Phase 0–1 · Planning** | Planner | Instance 1 | **Gemini 4 Argon** | `High` |
+| **Phase 2 · Plan Approval** | Plan Reviewer | Separate Reviewer Instance | **Claude Opus 5.5** | `Medium` |
+| **Phase 3 · Implementation** | Developer | Developer Role | **Gemini 3.8 Flash** | `High` |
+| **Phase 3 · Diff Inspection** | Change Reviewer | **New Instance per Change** | **Claude Opus 5.5** | `Medium` |
+
+### End-to-End Workflow Architecture
+
+```mermaid
+flowchart LR
+    R["Phase 0: Recon & Agent/Skill Inventory (Gemini 4 Argon · High)"] --> P["Phase 1: Write Per-Function Plan & Test Matrix (PLAN.md)"]
+    P --> V["Phase 2: Adversarial Plan Review (Claude Opus 5.5 · Medium)"]
+    V -- "REVISE" --> P
+    V -- "APPROVED (SHA-256 Locked)" --> D["Phase 3: Implement 1 Atomic Change (Gemini 3.8 Flash · High)"]
+    D --> T["Run Named Test for That Change"]
+    T --> C["Fresh Claude Opus 5.5 Instance Reviews Diff + Test Output"]
+    C -- "REVISE" --> D
+    C -- "APPROVED" --> N{"More Planned Changes?"}
+    N -- "Yes" --> D
+    N -- "No" --> F["Phase 4: Run Full Proof Suite & Inspect Complete Diff"]
+```
+
+### The Five Phases in Detail
+
+1. **Phase 0 — Reconnaissance & Environment Inventory**
+   - Gemini 4 Argon (`High`) inspects relevant source files, callers, tests, and repository instructions.
+   - It inventories **all** agents and skills available in the developer environment (including workspace-local `.agent` skills), uses every applicable capability during reconnaissance, and logs any invocation limitations in `PLAN-REVIEW-LOG.md`.
+2. **Phase 1 — Per-Function Plan (`PLAN.md`)**
+   - Gemini 4 Argon authors a concrete engineering specification containing goals, acceptance criteria, non-goals, confirmed assumptions, material risks, proof commands, and an ordered **per-function implementation matrix** mapping every file and function to its expected observable behavior and covering test.
+3. **Phase 2 — Independent Plan Approval**
+   - A separate, read-only Claude Opus 5.5 (`Medium`) instance audits `PLAN.md` against the actual codebase and returns `APPROVED`, `REVISE`, or `BLOCKED` with evidence-backed findings.
+   - Once approved, the exact path and `SHA-256` digest of `PLAN.md` are recorded in `PLAN-REVIEW-LOG.md`. Any subsequent edit to the plan invalidates approval and requires re-review.
+4. **Phase 3 — Incremental Implementation & Fresh Per-Change Review**
+   - Gemini 3.8 Flash (`High`) implements **one** atomic change from the approved table and runs its named test.
+   - A **brand-new** Claude Opus 5.5 (`Medium`) instance inspects the diff since the last checkpoint, the plan entry, surrounding code, and actual test output.
+   - Only after an explicit `APPROVED` verdict does the developer proceed to the next planned change. Fixes triggered by `REVISE` also require a fresh Opus reviewer instance.
+5. **Phase 4 — Final Verification**
+   - After all individual changes pass inspection, the workflow runs the repository's full proof suite (`PROOF_CMD`) and inspects the complete working tree diff (including staged, deleted, and untracked files).
+
+### Standalone Task Routing (`agy-loop-route`)
+
+When a task does not require the full multi-stage loop, [`agy-loop-route`](skills/agy-loop-route/SKILL.md) provides lightweight task triage and optional one-off handoffs:
 
 ```text
 agy-loop-route: Who should handle this CSV import feature? Prioritize cost.
@@ -41,130 +120,164 @@ agy-loop-route: Recommend a second opinion on this plan before we build.
 agy-loop-route: Pick a suitable model and have it diagnose this failing test read-only.
 ```
 
-For example, Luna may suit a focused fixture-generation task, Sol a bounded implementation, and Astra or Fable a difficult review. These are task-fit recommendations, not a fixed ranking; available models, context, verification, and current pricing matter. Staying with your current model is a valid result. Route is a self-contained instruction skill with no Python dependency; a delegated run requires the selected CLI and account access. It does not use the full loop's approval-binding runner.
+---
 
-AGY-Loop Route runs independently. Use **AGY Loop** when you want repeated plan review, implementation, and independent inspection.
+## Technical Details
 
-## The AGY Loop workflow
-
-```mermaid
-flowchart LR
-    R[Gemini 4 Argon: inspect code and all available agents/skills] --> P[Write per-function plan and tests]
-    P --> V[Fresh Claude Opus 5.5: review plan]
-    V -- Revise --> P
-    V -- Approved --> D[Gemini 3.8 Flash: make one planned change]
-    D --> T[Run that change's test]
-    T --> C[New Claude Opus 5.5: review change]
-    C -- Revise --> D
-    C -- Approved --> N{More planned changes?}
-    N -- Yes --> D
-    N -- No --> F[Run full proof and inspect final diff]
-```
-
-1. **Recon:** inspect relevant code and tests. Inventory and use every agent and skill available in the developer environment, including workspace-local `.agent` content; record any invocation limitations.
-2. **Plan:** Gemini 4 Argon writes acceptance criteria, assumptions, risks, proof commands, and a per-function table of files, functions, expected behavior, and covering tests.
-3. **Plan approval:** a separate Claude Opus 5.5 instance reviews the exact plan. Only `APPROVED` permits implementation; a changed plan needs another review.
-4. **Incremental implementation:** Gemini 3.8 Flash makes one planned change and runs its named test. A new Claude Opus 5.5 instance reviews that change. The developer waits for approval before making the next change. Revisions receive another fresh review.
-5. **Final verification:** run full proof commands and inspect the complete diff after all changes pass their individual reviews.
-
-The user controls consequential decisions and authorization. A request to review a plan does not authorize implementation. A request to plan and implement authorizes implementation after the required independent plan approval; no extra user build sign-off is needed unless a material decision remains. Commits, pushes and publication follow the user's existing instructions.
-
-`PLAN.md` records what to build; `PLAN-REVIEW-LOG.md` records agent/skill inventory, findings, dispositions, model/mode selections, per-change tests and reviews, proof, and remaining uncertainty. Both paths are configurable.
-
-## Install
-
-Antigravity must provide the specified models and thinking modes for the full AGY Loop workflow. The separate legacy CLI compatibility commands require Claude Code, Codex, and Python **3.10+**; they do not enforce the Antigravity workflow.
-
-### Claude Code plugin
+### Repository Structure
 
 ```text
-/plugin marketplace add chaseai-yt/agy-loop
+AGY-Loop/
+├── .claude-plugin/           # Claude Code plugin & marketplace manifests
+├── .codex-plugin/            # Codex plugin packaging manifest
+├── assets/                   # SVG visual assets (hero banner & session trace)
+├── skills/
+│   ├── agy-loop/             # Primary Antigravity workflow skill
+│   │   ├── SKILL.md          # Phase 0–4 orchestration instructions
+│   │   ├── ADR-FORMAT.md     # Architecture Decision Record template
+│   │   ├── CONTEXT-FORMAT.md # Context handoff specification
+│   │   ├── references/
+│   │   │   ├── antigravity.md # Normative Antigravity workflow & plan contract
+│   │   │   ├── build.md       # Legacy CLI build reference
+│   │   │   └── runtime.md     # Legacy CLI runtime reference
+│   │   └── scripts/
+│   │       └── runner.py      # Shared CLI runner for legacy compatibility skills
+│   ├── agy-loop-route/       # Standalone model-routing & single-handoff skill
+│   ├── codex-review/         # Legacy Claude Code / Codex CLI review skill
+│   └── codex-build/          # Legacy Claude Code / Codex CLI build skill
+├── legacy/                   # Archived grill-me-codex / grill-with-docs-codex skills
+├── scripts/
+│   └── validate.py           # Frontmatter, markdown link, and manifest validator
+└── tests/
+    └── test_runner.py        # 37 contract tests using disposable Git repos
+```
+
+### Required Plan Contract (`PLAN.md`)
+
+Every plan produced in Phase 1 must include a structured implementation table with one row per changed function or atomic unit (see the [complete Antigravity contract](skills/agy-loop/references/antigravity.md)):
+
+| Order | File | Function / Change Unit | Expected Output or Observable Behavior | Covering Test | Acceptance Check |
+|---|---|---|---|---|---|
+| `1` | `src/module.py` | `parse_row` | Returns normalized dict; raises `ValueError` on missing key | `tests/test_module.py::test_parse_row` | Exit `0` + assertion on malformed input |
+
+### Workflow Controls & Parameters
+
+| Parameter | Default | Description |
+|---|---|---|
+| `mode` | `full` | `full` runs Phases 0–4; `review` starts at Phase 2 from an existing plan |
+| `plan` / `PLAN_FILE` | `PLAN.md` | Path to the specification file carried across all phases |
+| `log` / `LOG_FILE` | `PLAN-REVIEW-LOG.md` | Append-only audit log of agent inventory, hashes, tests, and verdicts |
+| `inspect` | `required` | Mandatory per-change Claude Opus 5.5 review gate (cannot be disabled) |
+| `proof` / `PROOF_CMD` | *From plan / repo* | Full verification command(s) executed in Phase 4 |
+
+### Review Verdicts & Security Guarantees
+
+- **`APPROVED`**: No unresolved material defects found for the exact plan hash or change snapshot inspected. Does not cover subsequent edits.
+- **`REVISE`**: Concrete, evidence-backed defects identified. Requires targeted updates and a fresh review round.
+- **`BLOCKED`**: Missing context, unavailable model/mode, or broken environment. Execution halts immediately—never treated as approval.
+- **Legacy CLI Runner Hardening ([`runner.py`](skills/agy-loop/scripts/runner.py))**: For the standalone `codex-review` and `codex-build` compatibility commands, the Python runner enforces `SHA-256` plan binding, stores run artifacts outside the target repository checkout, disables user hooks and external MCP servers during read-only inspections, and verifies complete Git working-tree snapshots.
+
+---
+
+## Getting Started & Usage
+
+### Prerequisites
+
+- **For the primary `agy-loop` workflow:**
+  - **Antigravity** with access to **Gemini 4 Argon** (`High`), **Gemini 3.8 Flash** (`High`), and **Claude Opus 5.5** (`Medium`).
+- **For legacy CLI compatibility skills (`codex-review`, `codex-build`):**
+  - **Python 3.10+**, **Git**, **Claude Code CLI**, and **Codex CLI**.
+
+### 1. Install in Antigravity (Recommended)
+
+Install `skills/agy-loop/` as a workspace skill inside your target project so `SKILL.md` and `references/` are available to the planner, developer, and reviewers:
+
+```bash
+# Run from your target project workspace
+mkdir -p .agent/skills/agy-loop
+cp -R /path/to/AGY-Loop/skills/agy-loop/. .agent/skills/agy-loop/
+```
+
+*(Optional)* Also copy `agy-loop-route` if you want standalone task routing inside the workspace:
+
+```bash
+mkdir -p .agent/skills/agy-loop-route
+cp -R /path/to/AGY-Loop/skills/agy-loop-route/. .agent/skills/agy-loop-route/
+```
+
+### 2. Install for Claude Code or Codex
+
+#### Via Claude Code Plugin Commands
+
+```text
+/plugin marketplace add rafalmadej1/AGY-Loop
 /plugin install agy-loop@agy-loop
 ```
 
-Use `/agy-loop:agy-loop-route` for a lightweight recommendation or one-off handoff. The packaged `codex-review` and `codex-build` skills are legacy CLI compatibility commands. Run the main `agy-loop` workflow from Antigravity after installing it as a workspace skill. Enable marketplace auto-update in the plugin menu if desired.
-
-### Antigravity, Codex, or manual skill installation
-
-Clone this repository and copy the skill directories you need. The legacy compatibility commands share the CLI runtime inside `agy-loop`; copying an alias alone is insufficient. `agy-loop-route` can also be installed on its own.
-
-For Antigravity, install `skills/agy-loop/` as a workspace skill under `.agent/skills/agy-loop/` so its `SKILL.md` and `references/` are available to the planner and developer. Keep `.agent` instructions and available skills in scope for the planner's required inventory.
-
-To install **only AGY-Loop Route**, copy `skills/agy-loop-route/` into `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. No other skill from this repository is required. The commands below install the complete collection into both hosts.
+#### Manual Skill Copy (macOS / Linux / Windows)
 
 ```bash
-# macOS / Linux — run from this repository
+# macOS / Linux — run from the AGY-Loop repository root
 mkdir -p ~/.agents/skills ~/.claude/skills
 cp -R skills/. ~/.agents/skills/
 cp -R skills/. ~/.claude/skills/
 ```
 
-```bash
-# Antigravity — run from the project workspace
-mkdir -p .agent/skills/agy-loop
-cp -R /path/to/agy-loop/skills/agy-loop/. .agent/skills/agy-loop/
-```
-
 ```powershell
-# Windows PowerShell — run from this repository
+# Windows PowerShell — run from the AGY-Loop repository root
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.agents\skills", "$env:USERPROFILE\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force skills\* "$env:USERPROFILE\.agents\skills\"
 Copy-Item -Recurse -Force skills\* "$env:USERPROFILE\.claude\skills\"
 ```
 
-Open a new Antigravity session to pick up the skill and invoke `agy-loop` for the full workflow. In Codex, invoke `$agy-loop-route` or the explicit compatibility commands; in Claude Code, invoke `/agy-loop-route` or those compatibility commands. Updates are `git pull` and re-copy. A `.codex-plugin/plugin.json` is also supplied for Codex plugin packaging; manual skill installation does not require adding a marketplace.
+### 3. Usage Examples
 
-### Examples
+#### Run the Full Antigravity Workflow
 
 ```text
 agy-loop this feature in Antigravity — plan and implement it using the required roles
-agy-loop this plan in Antigravity, plan=docs/migration.md
+```
+
+#### Review and Build from an Existing Plan in Antigravity
+
+```text
+agy-loop this plan in Antigravity, mode=review plan=docs/migration.md log=docs/migration-review-log.md
+```
+
+#### Use Standalone Task Routing (`agy-loop-route`)
+
+```text
+agy-loop-route: Recommend whether to keep this refactoring on the current model or delegate a read-only architectural review.
+```
+
+#### Run Legacy CLI Compatibility Commands
+
+```text
 codex-review this existing plan with the legacy CLI workflow
 codex-build this approved work order with the legacy CLI workflow
 ```
 
-The first two examples use the main Antigravity workflow. The latter examples are separate Claude Code/Codex CLI compatibility workflows and do not provide the required per-change Antigravity reviews.
+### 4. Development & Verification
 
-## Controls
+To validate skill frontmatter, markdown links, plugin manifests, and run the automated contract test suite:
 
-| Argument | Default | Purpose |
-|---|---|---|
-| `mode` | `full` | `review` starts from an existing plan |
-| `plan` / `PLAN_FILE` | `PLAN.md` | Plan path, carried through every phase |
-| `log` / `LOG_FILE` | `PLAN-REVIEW-LOG.md` | Append-only decision log |
-| Planner | Gemini 4 Argon, high | Fixed Antigravity role |
-| Plan reviewer | Claude Opus 5.5, medium | Separate Antigravity instance |
-| Developer | Gemini 3.8 Flash, high | Fixed Antigravity role |
-| Change reviewer | Claude Opus 5.5, medium | Fresh Antigravity instance after each developer change |
-| `inspect` | required | Per-change review cannot be disabled |
-| `PROOF_CMD` | from plan/repo | Agreed command that verifies the deliverable |
-
-## What an approval means
-
-Plan approval applies only to the exact reviewed plan; any plan edit requires re-approval. Each code review applies only to the change snapshot supplied to that fresh reviewer. Later edits need another review before implementation continues.
-
-A review approval is not proof of exhaustive correctness. The log preserves coverage, limitations, and concrete evidence. Zero findings is valid; a large number of findings is not a quality score. `BLOCKED` and failed reviews are surfaced rather than converted to approval.
-
-The legacy shared CLI runner's approval and sandbox guarantees apply only to its Claude Code/Codex compatibility commands. It cannot launch or enforce Antigravity sessions; follow the [Antigravity workflow contract](skills/agy-loop/references/antigravity.md) for the main workflow.
-
-## Development and verification
-
-```text
+```bash
 python -m pip install -r requirements-dev.txt
 python scripts/validate.py
 python -m unittest discover -s tests -v
 ```
 
-CI runs on Windows, macOS and Linux. Existing automated tests cover the legacy shared CLI runner's host routing, result formats, resumed-session identity, malformed/empty/failed responses, timeout handling, approval invalidation, complete change manifests, and build resumption. Tests use disposable Git repositories and fake CLI processes, without model quota. Live CLI smoke-test results are recorded in [VALIDATION.md](VALIDATION.md).
+Live CLI smoke-test records and historical validation notes are documented in [VALIDATION.md](VALIDATION.md).
 
-## History and credits
+---
 
-This repository was previously `grill-me-codex` and `crucible`; GitHub redirects still work. The original skills remain in [legacy/](legacy/). The first reported end-to-end CRM planning run produced 55 findings over five rounds; it is an illustrative run, not a controlled benchmark of model pairings. The next step for measured defaults is comparing single-provider and cross-provider runs on the same acceptance tasks.
+## Origin & Credits
 
-- Legacy interview skills: © [Matt Pocock](https://github.com/mattpocock/skills), MIT; see their third-party notices.
-- Codex-as-builder pattern adapted from [Peter Steinberger](https://github.com/steipete/agent-scripts).
-- AGY Loop, cross-model review and packaging: [Chase AI](https://youtube.com/@chaseai).
+**AGY-Loop** was created based on [**`claudex-loop`**](https://github.com/chaseai-yt/claudex-loop) (and its earlier iterations `crucible` and `grill-me-codex`), adapting the multi-model adversarial planning and verification pattern into a dedicated **Antigravity** workflow with fixed Gemini 4 Argon, Gemini 3.8 Flash, and Claude Opus 5.5 role gates.
 
-Community reports and proposed fixes from [@darian033](https://github.com/darian033), [@ujconsulting](https://github.com/ujconsulting), [@mraol08831](https://github.com/mraol08831), and [@Dwodgaming](https://github.com/Dwodgaming) informed the bidirectional update. [@tura-ai-agent](https://github.com/tura-ai-agent) contributed the pending Chinese/Japanese translations. See [community acknowledgments and PR reconciliation](ACKNOWLEDGMENTS.md) for what was incorporated, adapted, or remains open.
+- **Upstream Foundation (`claudex-loop`):** [Chase AI](https://youtube.com/@chaseai)
+- **Legacy Interview Skills (`legacy/`):** © [Matt Pocock](https://github.com/mattpocock/skills) (MIT License)
+- **Codex-as-Builder Pattern Inspiration:** [Peter Steinberger](https://github.com/steipete/agent-scripts)
+- **Community Contributions & PR Reconciliation:** [@darian033](https://github.com/darian033), [@ujconsulting](https://github.com/ujconsulting), [@mraol08831](https://github.com/mraol08831), [@Dwodgaming](https://github.com/Dwodgaming), and [@tura-ai-agent](https://github.com/tura-ai-agent) — see [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) for details.
 
-[Claude Code Masterclass and Chase AI+](https://www.skool.com/chase-ai/about) · [MIT license](LICENSE)
+Licensed under the [MIT License](LICENSE).

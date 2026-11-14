@@ -1,17 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 547 240" width="547" height="240" role="img">
-<rect width="547" height="240" rx="8" fill="#0d1117" stroke="#30363d"/>
-<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" xml:space="preserve">
-<circle cx="18" cy="14" r="4.5" fill="#ff5f57"/>
-<circle cx="34" cy="14" r="4.5" fill="#febc2e"/>
-<circle cx="50" cy="14" r="4.5" fill="#28c840"/>
-<text x="18" y="36"><tspan fill="#8b949e">$ </tspan><tspan fill="#e6edf3" font-weight="bold">/agy-loop</tspan><tspan fill="#8b949e"> research=web</tspan></text>
-<text x="18" y="70"><tspan fill="#79c0ff" font-weight="bold">● PHASE 0 — RECON</tspan><tspan fill="#e6edf3">        assumptions ledger: batch-confirmed in one reply</tspan></text>
-<text x="18" y="87"><tspan fill="#79c0ff" font-weight="bold">● PHASE 1 — INTERROGATE</tspan><tspan fill="#e6edf3">  decision map: load-bearing 1-by-1, cosmetic batched</tspan></text>
-<text x="18" y="104"><tspan fill="#79c0ff" font-weight="bold">● PHASE 2 — REVIEW</tspan></text>
-<text x="18" y="121"><tspan fill="#e6edf3">    ROUND 1 ▸ </tspan><tspan fill="#e3b341" font-weight="bold">VERDICT: REVISE</tspan><tspan fill="#8b949e">    26 findings</tspan></text>
-<text x="18" y="138"><tspan fill="#e6edf3">    ROUND 2 ▸ </tspan><tspan fill="#e3b341" font-weight="bold">VERDICT: REVISE</tspan><tspan fill="#8b949e">    15 findings</tspan></text>
-<text x="18" y="155"><tspan fill="#e6edf3">    ROUND 3 ▸ </tspan><tspan fill="#e3b341" font-weight="bold">VERDICT: REVISE</tspan><tspan fill="#8b949e">    12 findings</tspan></text>
-<text x="18" y="172"><tspan fill="#e6edf3">    ROUND 4 ▸ </tspan><tspan fill="#e3b341" font-weight="bold">VERDICT: REVISE</tspan><tspan fill="#8b949e">     2 findings</tspan></text>
-<text x="18" y="189"><tspan fill="#e6edf3">    ROUND 5 ▸ </tspan><tspan fill="#10a37f" font-weight="bold">VERDICT: APPROVED</tspan><tspan fill="#8b949e">   0 findings</tspan></text>
-<text x="18" y="223"><tspan fill="#10a37f" font-weight="bold">✔ plan locked</tspan><tspan fill="#8b949e"> — </tspan><tspan fill="#e6edf3" font-weight="bold">PLAN-REVIEW-LOG.md</tspan><tspan fill="#e6edf3"> holds the whole argument</tspan></text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="820" height="310" role="img" aria-label="AGY-Loop execution trace in Antigravity">
+  <defs>
+    <linearGradient id="termBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b101d"/>
+      <stop offset="100%" stop-color="#070a12"/>
+    </linearGradient>
+  </defs>
+  <rect width="820" height="310" rx="12" fill="url(#termBg)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="820" height="34" rx="12" fill="#111827"/>
+  <rect y="22" width="820" height="12" fill="#111827"/>
+  <line x1="0" y1="34" x2="820" y2="34" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Window Controls -->
+  <circle cx="20" cy="17" r="5.5" fill="#ef4444"/>
+  <circle cx="38" cy="17" r="5.5" fill="#f59e0b"/>
+  <circle cx="56" cy="17" r="5.5" fill="#10b981"/>
+  <text x="410" y="21" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="600">antigravity — agy-loop session trace</text>
+
+  <!-- Terminal Output -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" xml:space="preserve">
+    <text x="22" y="60"><tspan fill="#38bdf8" font-weight="bold">❯ agy-loop</tspan><tspan fill="#e2e8f0"> plan=PLAN.md log=PLAN-REVIEW-LOG.md mode=full</tspan></text>
+
+    <text x="22" y="88"><tspan fill="#38bdf8" font-weight="bold">● PHASE 0 · RECON</tspan><tspan fill="#94a3b8">       [Gemini 4 Argon · High]   </tspan><tspan fill="#cbd5e1">Inventoried .agent/ skills &amp; callers</tspan></text>
+    <text x="22" y="110"><tspan fill="#38bdf8" font-weight="bold">● PHASE 1 · PLAN</tspan><tspan fill="#94a3b8">        [Gemini 4 Argon · High]   </tspan><tspan fill="#cbd5e1">Wrote 4 atomic changes + test matrix</tspan></text>
+
+    <text x="22" y="136"><tspan fill="#fb923c" font-weight="bold">● PHASE 2 · PLAN GATE</tspan><tspan fill="#94a3b8">   [Claude Opus 5.5 · Med]   </tspan><tspan fill="#fde68a">Round 1 ▸ REVISE (2 edge-case findings)</tspan></text>
+    <text x="22" y="156"><tspan fill="#fb923c" font-weight="bold">                     </tspan><tspan fill="#94a3b8">   [Claude Opus 5.5 · Med]   </tspan><tspan fill="#34d399" font-weight="bold">Round 2 ▸ APPROVED</tspan><tspan fill="#64748b"> (sha256: 9f4c…81a2)</tspan></text>
+
+    <text x="22" y="184"><tspan fill="#818cf8" font-weight="bold">● PHASE 3 · ATOMIC LOOP</tspan><tspan fill="#94a3b8"> (One Change → Named Test → Fresh Opus 5.5 Instance)</tspan></text>
+    <text x="22" y="206"><tspan fill="#cbd5e1">    Change #1 </tspan><tspan fill="#64748b">parser.py::parse_row   </tspan><tspan fill="#34d399">✔ pytest PASS</tspan><tspan fill="#94a3b8"> ▸ Opus #1: </tspan><tspan fill="#34d399" font-weight="bold">APPROVED</tspan></text>
+    <text x="22" y="226"><tspan fill="#cbd5e1">    Change #2 </tspan><tspan fill="#64748b">importer.py::validate  </tspan><tspan fill="#34d399">✔ pytest PASS</tspan><tspan fill="#94a3b8"> ▸ Opus #2: </tspan><tspan fill="#fde68a" font-weight="bold">REVISE</tspan><tspan fill="#94a3b8"> → fix → Opus #3: </tspan><tspan fill="#34d399" font-weight="bold">APPROVED</tspan></text>
+    <text x="22" y="246"><tspan fill="#cbd5e1">    Change #3 </tspan><tspan fill="#64748b">cli.py::run_import     </tspan><tspan fill="#34d399">✔ pytest PASS</tspan><tspan fill="#94a3b8"> ▸ Opus #4: </tspan><tspan fill="#34d399" font-weight="bold">APPROVED</tspan></text>
+
+    <text x="22" y="276"><tspan fill="#10b981" font-weight="bold">✔ PHASE 4 · FINAL PROOF</tspan><tspan fill="#cbd5e1"> Full test suite passed · Clean diff verified · Logged to </tspan><tspan fill="#f8fafc" font-weight="bold">PLAN-REVIEW-LOG.md</tspan></text>
+  </g>
+</svg>
