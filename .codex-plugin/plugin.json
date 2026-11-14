@@ -1,0 +1,36 @@
+{
+  "name": "agy-loop",
+  "description": "Claudex Route model routing, legacy Claude Code/Codex CLI compatibility skills, and the Antigravity-based AGY Loop workflow.",
+  "author": {
+    "name": "Chase AI",
+    "url": "https://youtube.com/@chaseai"
+  },
+  "homepage": "https://github.com/chaseai-yt/claudex-loop",
+  "license": "MIT",
+  "keywords": [
+    "planning",
+    "antigravity",
+    "cross-model",
+    "adversarial-review",
+    "skills"
+  ],
+  "version": "2.1.0",
+  "skills": "./skills/",
+  "repository": "https://github.com/chaseai-yt/claudex-loop",
+  "interface": {
+    "displayName": "AGY Loop",
+    "shortDescription": "Plan and implement with independent Antigravity reviews",
+    "longDescription": "Use AGY Loop in Antigravity for Gemini planning and development, independent Claude Opus approval, and one-change-at-a-time code reviews. Claudex Route remains a standalone model-routing skill.",
+    "developerName": "Chase AI",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/chaseai-yt/claudex-loop",
+    "defaultPrompt": [
+      "Use agy-loop in Antigravity: plan with Gemini 4 Argon, get Claude Opus 5.5 approval, then implement one change at a time with a fresh Opus review."
+    ]
+  }
+}
