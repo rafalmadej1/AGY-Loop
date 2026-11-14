@@ -3,7 +3,7 @@
 
 ### Multi-model agent workflow skills for Antigravity.
 
-[![Stars](https://img.shields.io/github/stars/chaseai-yt/claudex-loop?style=flat&color=e8590c)](https://github.com/chaseai-yt/claudex-loop/stargazers)
+[![Stars](https://img.shields.io/github/stars/chaseai-yt/agy-loop?style=flat&color=e8590c)](https://github.com/chaseai-yt/agy-loop/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 </div>
 
@@ -78,7 +78,7 @@ Antigravity must provide the specified models and thinking modes for the full AG
 ### Claude Code plugin
 
 ```text
-/plugin marketplace add chaseai-yt/claudex-loop
+/plugin marketplace add chaseai-yt/agy-loop
 /plugin install agy-loop@agy-loop
 ```
 
@@ -102,7 +102,7 @@ cp -R skills/. ~/.claude/skills/
 ```bash
 # Antigravity — run from the project workspace
 mkdir -p .agent/skills/agy-loop
-cp -R /path/to/claudex-loop/skills/agy-loop/. .agent/skills/agy-loop/
+cp -R /path/to/agy-loop/skills/agy-loop/. .agent/skills/agy-loop/
 ```
 
 ```powershell

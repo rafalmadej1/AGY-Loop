@@ -5,7 +5,7 @@
     "name": "Chase AI",
     "url": "https://youtube.com/@chaseai"
   },
-  "homepage": "https://github.com/chaseai-yt/claudex-loop",
+  "homepage": "https://github.com/chaseai-yt/agy-loop",
   "license": "MIT",
   "keywords": [
     "planning",
@@ -16,7 +16,7 @@
   ],
   "version": "2.1.0",
   "skills": "./skills/",
-  "repository": "https://github.com/chaseai-yt/claudex-loop",
+  "repository": "https://github.com/chaseai-yt/agy-loop",
   "interface": {
     "displayName": "AGY Loop",
     "shortDescription": "Plan and implement with independent Antigravity reviews",
@@ -28,7 +28,7 @@
       "Read",
       "Write"
     ],
-    "websiteURL": "https://github.com/chaseai-yt/claudex-loop",
+    "websiteURL": "https://github.com/chaseai-yt/agy-loop",
     "defaultPrompt": [
       "Use agy-loop in Antigravity: plan with Gemini 4 Argon, get Claude Opus 5.5 approval, then implement one change at a time with a fresh Opus review."
     ]
