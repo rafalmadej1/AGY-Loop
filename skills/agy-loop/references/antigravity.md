@@ -5,9 +5,9 @@ This reference defines the required handoffs for the main AGY Loop workflow. The
 | Stage | Antigravity instance | Model | Thinking |
 |---|---|---|---|
 | Planning | Planner | Gemini 4 Argon | High |
-| Plan review | Separate reviewer instance | Claude Opus 5.5 | Medium |
-| Implementation | Developer | Gemini 3.8 Flash | High |
-| Each code-change review | A fresh reviewer instance for that change | Claude Opus 5.5 | Medium |
+| Plan review | Separate reviewer instance | Claude Opus 5.5 | High |
+| Implementation | Developer | Gemini 4 Hydrogen | Medium |
+| Each code-change review | A fresh reviewer instance for that change | Claude Opus 5.5 | High |
 
 Verify the actual selected model and thinking mode in Antigravity at the start of each stage. If either is unavailable or cannot be verified, stop and report it. Do not silently use a different model, provider, mode, or CLI.
 
@@ -34,7 +34,7 @@ Order work as individual reviewable changes. A change should normally touch one 
 
 ## Plan approval
 
-The planner submits the complete plan to a separate, read-only Claude Opus 5.5 medium-thinking instance. The reviewer checks every planned file/function, expected behavior, test mapping, assumptions, and acceptance criteria against the repository. It returns:
+The planner submits the complete plan to a separate, read-only Claude Opus 5.5 high-thinking instance. The reviewer checks every planned file/function, expected behavior, test mapping, assumptions, and acceptance criteria against the repository. It returns:
 
 - Verdict: `APPROVED`, `REVISE`, or `BLOCKED`.
 - Evidence-backed findings with severity, affected plan entry/path, scenario, and required correction.
@@ -44,7 +44,7 @@ The planner submits the complete plan to a separate, read-only Claude Opus 5.5 m
 
 ## One-change / one-review gate
 
-The developer implements one planned change, runs its named test, and pauses. A new Claude Opus 5.5 medium-thinking Antigravity instance reviews that change before any next planned change begins. Supply the reviewer with the approved plan entry and hash, the diff since the last approved checkpoint, relevant surrounding code, and actual test output. The review is read-only and returns a verdict, findings, inspected coverage, and limitations.
+The developer implements one planned change, runs its named test, and pauses. A new Claude Opus 5.5 high-thinking Antigravity instance reviews that change before any next planned change begins. Supply the reviewer with the approved plan entry and hash, the diff since the last approved checkpoint, relevant surrounding code, and actual test output. The review is read-only and returns a verdict, findings, inspected coverage, and limitations.
 
 - `APPROVED`: record the exact reviewed diff/checkpoint and proceed to the next planned change.
 - `REVISE`: the developer applies only the necessary correction, reruns affected tests, and requests review from another fresh Opus instance. Repeat until approved or blocked.

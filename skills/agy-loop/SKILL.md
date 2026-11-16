@@ -12,9 +12,9 @@ Use two separate Antigravity instances for planning and plan review, then implem
 | Role | Instance | Model | Thinking |
 |---|---|---|---|
 | Planner | Antigravity instance 1 | Gemini 4 Argon | High |
-| Plan reviewer | Separate Antigravity instance 2 | Claude Opus 5.5 | Medium |
-| Developer | Antigravity developer role | Gemini 3.8 Flash | High |
-| Change reviewer | A new Antigravity instance for each developer change | Claude Opus 5.5 | Medium |
+| Plan reviewer | Separate Antigravity instance 2 | Claude Opus 5.5 | High |
+| Developer | Antigravity developer role | Gemini 4 Hydrogen | Medium |
+| Change reviewer | A new Antigravity instance for each developer change | Claude Opus 5.5 | High |
 
 Select and verify the requested model and thinking mode in Antigravity before each role begins. If a model or mode is unavailable, stop and report the blocker; do not substitute a model, provider, or mode. Keep planning, plan review, implementation, and change-review contexts separate as specified in the reference.
 
@@ -30,17 +30,17 @@ The Gemini 4 Argon planner writes the complete plan to `PLAN.md` (or the user-se
 
 ## Phase 2 — Independent plan approval
 
-Send the exact plan to the separate Claude Opus 5.5 medium-thinking instance in Antigravity. It reviews the plan against the repository and returns `APPROVED`, `REVISE`, or `BLOCKED`, with evidence-backed findings and coverage. It must not edit files or implement the plan.
+Send the exact plan to the separate Claude Opus 5.5 high-thinking instance in Antigravity. It reviews the plan against the repository and returns `APPROVED`, `REVISE`, or `BLOCKED`, with evidence-backed findings and coverage. It must not edit files or implement the plan.
 
 The planner arbitrates each finding and updates the plan as needed. Have the plan reviewer assess each revision; only an explicit `APPROVED` for the current plan permits implementation. Record the approved plan's path and SHA256 in `PLAN-REVIEW-LOG.md`. A failed, unavailable, malformed, or `BLOCKED` review is not approval.
 
 ## Phase 3 — Implement and review one change at a time
 
-The Gemini 3.8 Flash developer implements only the approved plan, using high thinking. Work through the plan in order:
+The Gemini 4 Hydrogen developer implements only the approved plan, using medium thinking. Work through the plan in order:
 
 1. Make one small, independently reviewable change. Do not bundle the next planned change into it.
 2. Run the test named for that change and record its output.
-3. Give the diff, relevant plan entry, and test result to a **new** Claude Opus 5.5 medium-thinking Antigravity instance.
+3. Give the diff, relevant plan entry, and test result to a **new** Claude Opus 5.5 high-thinking Antigravity instance.
 4. Wait for that instance to approve the exact change before the developer starts the next one.
 
 If review requests a fix, the developer makes only the necessary correction, reruns the affected test, and submits the updated change to another new Opus instance. Repeat until approved or report the blocker. Never let a reviewer inspect changes it authored, reuse a prior change-review session, or claim an earlier approval covers later edits. Record each change, test, reviewer verdict, findings, and disposition in the log.

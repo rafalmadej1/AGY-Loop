@@ -93,7 +93,7 @@
     <rect width="204" height="86" rx="10" fill="url(#cardGrad)" stroke="#5c2d16" stroke-width="1.2"/>
     <rect x="12" y="12" width="66" height="18" rx="4" fill="#3b1d0e"/>
     <text x="45" y="24" text-anchor="middle" fill="#fb923c" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700">02 GATE</text>
-    <text x="192" y="24" text-anchor="end" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">MEDIUM</text>
+    <text x="192" y="24" text-anchor="end" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">HIGH</text>
     <text x="14" y="48" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Claude Opus 5.5</text>
     <text x="14" y="68" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5">Adversarial Plan Lock</text>
   </g>
@@ -109,8 +109,8 @@
     <rect width="204" height="86" rx="10" fill="url(#cardGrad)" stroke="#312e81" stroke-width="1.2"/>
     <rect x="12" y="12" width="64" height="18" rx="4" fill="#1e1b4b"/>
     <text x="44" y="24" text-anchor="middle" fill="#818cf8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700">03 BUILD</text>
-    <text x="192" y="24" text-anchor="end" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">HIGH</text>
-    <text x="14" y="48" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Gemini 3.8 Flash</text>
+    <text x="192" y="24" text-anchor="end" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">MEDIUM</text>
+    <text x="14" y="48" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Gemini 4 Hydrogen</text>
     <text x="14" y="68" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5">1 Change + 1 Named Test</text>
   </g>
 
@@ -125,7 +125,7 @@
     <rect width="186" height="86" rx="10" fill="url(#cardGrad)" stroke="#065f46" stroke-width="1.2"/>
     <rect x="12" y="12" width="72" height="18" rx="4" fill="#064e3b"/>
     <text x="48" y="24" text-anchor="middle" fill="#34d399" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700">04 VERIFY</text>
-    <text x="174" y="24" text-anchor="end" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">MEDIUM</text>
+    <text x="174" y="24" text-anchor="end" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">HIGH</text>
     <text x="14" y="48" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Fresh Opus 5.5</text>
     <text x="14" y="68" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5">Per-Diff Sign-Off</text>
   </g>

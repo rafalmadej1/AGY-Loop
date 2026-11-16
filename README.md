@@ -5,7 +5,7 @@
 ### Cross-Model Plan Hardening & Atomic Code Verification for Antigravity
 
 [![Platform: Antigravity](https://img.shields.io/badge/Platform-Antigravity-38bdf8?style=flat-square)](skills/agy-loop/SKILL.md)
-[![Models: Gemini + Claude Opus](https://img.shields.io/badge/Models-Gemini_4_Argon_%7C_Claude_Opus_5.5_%7C_Gemini_3.8_Flash-818cf8?style=flat-square)](skills/agy-loop/references/antigravity.md)
+[![Models: Gemini + Claude Opus](https://img.shields.io/badge/Models-Gemini_4_Argon_%7C_Claude_Opus_5.5_%7C_Gemini_4_Hydrogen-818cf8?style=flat-square)](skills/agy-loop/references/antigravity.md)
 [![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-10b981?style=flat-square)](requirements-dev.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f97316?style=flat-square)](./LICENSE)
 
@@ -29,7 +29,7 @@ Instead of allowing a single AI session to draft a vague plan, write hundreds of
 
 | Skill | Purpose | Runtime & Dependencies |
 |---|---|---|
-| [`agy-loop`](skills/agy-loop/SKILL.md) | **Primary Workflow:** Antigravity planning, independent plan approval, and one-change-at-a-time implementation & review | Antigravity with Gemini 4 Argon, Gemini 3.8 Flash, and Claude Opus 5.5 |
+| [`agy-loop`](skills/agy-loop/SKILL.md) | **Primary Workflow:** Antigravity planning, independent plan approval, and one-change-at-a-time implementation & review | Antigravity with Gemini 4 Argon, Gemini 4 Hydrogen, and Claude Opus 5.5 |
 | [`agy-loop-route`](skills/agy-loop-route/SKILL.md) | **Standalone Task Router:** Recommends the right model/role for a task or executes a single scoped handoff | Self-contained instruction skill; CLI required only when delegating |
 | [`codex-review`](skills/codex-review/SKILL.md) | **Legacy Compatibility:** Read-only cross-provider plan review via Claude Code / Codex CLI | Shared Python CLI runner (`Python 3.10+`), Claude Code, and Codex |
 | [`codex-build`](skills/codex-build/SKILL.md) | **Legacy Compatibility:** Delegated build & inspection via Claude Code / Codex CLI | Shared Python CLI runner (`Python 3.10+`), Claude Code, and Codex |
@@ -73,20 +73,20 @@ Every stage in **AGY-Loop** uses a strict, non-substitutable role, model, and th
 | Stage | Antigravity Role | Instance Policy | Model | Thinking Mode |
 |---|---|---|---|---|
 | **Phase 0–1 · Planning** | Planner | Instance 1 | **Gemini 4 Argon** | `High` |
-| **Phase 2 · Plan Approval** | Plan Reviewer | Separate Reviewer Instance | **Claude Opus 5.5** | `Medium` |
-| **Phase 3 · Implementation** | Developer | Developer Role | **Gemini 3.8 Flash** | `High` |
-| **Phase 3 · Diff Inspection** | Change Reviewer | **New Instance per Change** | **Claude Opus 5.5** | `Medium` |
+| **Phase 2 · Plan Approval** | Plan Reviewer | Separate Reviewer Instance | **Claude Opus 5.5** | `High` |
+| **Phase 3 · Implementation** | Developer | Developer Role | **Gemini 4 Hydrogen** | `Medium` |
+| **Phase 3 · Diff Inspection** | Change Reviewer | **New Instance per Change** | **Claude Opus 5.5** | `High` |
 
 ### End-to-End Workflow Architecture
 
 ```mermaid
 flowchart LR
     R["Phase 0: Recon & Agent/Skill Inventory (Gemini 4 Argon · High)"] --> P["Phase 1: Write Per-Function Plan & Test Matrix (PLAN.md)"]
-    P --> V["Phase 2: Adversarial Plan Review (Claude Opus 5.5 · Medium)"]
+    P --> V["Phase 2: Adversarial Plan Review (Claude Opus 5.5 · High)"]
     V -- "REVISE" --> P
-    V -- "APPROVED (SHA-256 Locked)" --> D["Phase 3: Implement 1 Atomic Change (Gemini 3.8 Flash · High)"]
+    V -- "APPROVED (SHA-256 Locked)" --> D["Phase 3: Implement 1 Atomic Change (Gemini 4 Hydrogen · Medium)"]
     D --> T["Run Named Test for That Change"]
-    T --> C["Fresh Claude Opus 5.5 Instance Reviews Diff + Test Output"]
+    T --> C["Fresh Claude Opus 5.5 (High) Instance Reviews Diff + Test Output"]
     C -- "REVISE" --> D
     C -- "APPROVED" --> N{"More Planned Changes?"}
     N -- "Yes" --> D
@@ -101,11 +101,11 @@ flowchart LR
 2. **Phase 1 — Per-Function Plan (`PLAN.md`)**
    - Gemini 4 Argon authors a concrete engineering specification containing goals, acceptance criteria, non-goals, confirmed assumptions, material risks, proof commands, and an ordered **per-function implementation matrix** mapping every file and function to its expected observable behavior and covering test.
 3. **Phase 2 — Independent Plan Approval**
-   - A separate, read-only Claude Opus 5.5 (`Medium`) instance audits `PLAN.md` against the actual codebase and returns `APPROVED`, `REVISE`, or `BLOCKED` with evidence-backed findings.
+   - A separate, read-only Claude Opus 5.5 (`High`) instance audits `PLAN.md` against the actual codebase and returns `APPROVED`, `REVISE`, or `BLOCKED` with evidence-backed findings.
    - Once approved, the exact path and `SHA-256` digest of `PLAN.md` are recorded in `PLAN-REVIEW-LOG.md`. Any subsequent edit to the plan invalidates approval and requires re-review.
 4. **Phase 3 — Incremental Implementation & Fresh Per-Change Review**
-   - Gemini 3.8 Flash (`High`) implements **one** atomic change from the approved table and runs its named test.
-   - A **brand-new** Claude Opus 5.5 (`Medium`) instance inspects the diff since the last checkpoint, the plan entry, surrounding code, and actual test output.
+   - Gemini 4 Hydrogen (`Medium`) implements **one** atomic change from the approved table and runs its named test.
+   - A **brand-new** Claude Opus 5.5 (`High`) instance inspects the diff since the last checkpoint, the plan entry, surrounding code, and actual test output.
    - Only after an explicit `APPROVED` verdict does the developer proceed to the next planned change. Fixes triggered by `REVISE` also require a fresh Opus reviewer instance.
 5. **Phase 4 — Final Verification**
    - After all individual changes pass inspection, the workflow runs the repository's full proof suite (`PROOF_CMD`) and inspects the complete working tree diff (including staged, deleted, and untracked files).
@@ -184,7 +184,7 @@ Every plan produced in Phase 1 must include a structured implementation table wi
 ### Prerequisites
 
 - **For the primary `agy-loop` workflow:**
-  - **Antigravity** with access to **Gemini 4 Argon** (`High`), **Gemini 3.8 Flash** (`High`), and **Claude Opus 5.5** (`Medium`).
+  - **Antigravity** with access to **Gemini 4 Argon** (`High`), **Gemini 4 Hydrogen** (`Medium`), and **Claude Opus 5.5** (`High`).
 - **For legacy CLI compatibility skills (`codex-review`, `codex-build`):**
   - **Python 3.10+**, **Git**, **Claude Code CLI**, and **Codex CLI**.
 
@@ -273,7 +273,7 @@ Live CLI smoke-test records and historical validation notes are documented in [V
 
 ## Origin & Credits
 
-**AGY-Loop** was created based on [**`claudex-loop`**](https://github.com/chaseai-yt/claudex-loop) (and its earlier iterations `crucible` and `grill-me-codex`), adapting the multi-model adversarial planning and verification pattern into a dedicated **Antigravity** workflow with fixed Gemini 4 Argon, Gemini 3.8 Flash, and Claude Opus 5.5 role gates.
+**AGY-Loop** was created based on [**`claudex-loop`**](https://github.com/chaseai-yt/claudex-loop) (and its earlier iterations `crucible` and `grill-me-codex`), adapting the multi-model adversarial planning and verification pattern into a dedicated **Antigravity** workflow with fixed Gemini 4 Argon, Gemini 4 Hydrogen, and Claude Opus 5.5 role gates.
 
 - **Upstream Foundation (`claudex-loop`):** [Chase AI](https://youtube.com/@chaseai)
 - **Legacy Interview Skills (`legacy/`):** © [Matt Pocock](https://github.com/mattpocock/skills) (MIT License)
