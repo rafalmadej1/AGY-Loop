@@ -199,23 +199,7 @@ mkdir -p .agent/skills/agy-loop-route
 cp -R /path/to/AGY-Loop/skills/agy-loop-route/. .agent/skills/agy-loop-route/
 ```
 
-### 2. Manual Global Skill Copy (macOS / Linux / Windows)
-
-```bash
-# macOS / Linux — run from the AGY-Loop repository root
-mkdir -p ~/.agents/skills ~/.claude/skills
-cp -R skills/. ~/.agents/skills/
-cp -R skills/. ~/.claude/skills/
-```
-
-```powershell
-# Windows PowerShell — run from the AGY-Loop repository root
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.agents\skills", "$env:USERPROFILE\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force skills\* "$env:USERPROFILE\.agents\skills\"
-Copy-Item -Recurse -Force skills\* "$env:USERPROFILE\.claude\skills\"
-```
-
-### 3. Usage Examples
+### 2. Usage Examples
 
 #### Run the Full Antigravity Workflow
 
@@ -235,7 +219,7 @@ agy-loop this plan in Antigravity, mode=review plan=docs/migration.md log=docs/m
 agy-loop-route: Recommend whether to keep this refactoring on the current model or delegate a read-only architectural review.
 ```
 
-### 4. Development & Verification
+### 3. Development & Verification
 
 To validate skill frontmatter, markdown links, and run the automated contract test suite:
 
