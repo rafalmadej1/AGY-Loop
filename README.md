@@ -97,9 +97,9 @@ flowchart LR
    - Gemini 4 Argon (`High`) inspects relevant source files, callers, tests, and repository instructions.
    - It inventories **all** agents and skills available in the developer environment (including workspace-local `.agent` skills), uses every applicable capability during reconnaissance, and logs any invocation limitations in `PLAN-REVIEW-LOG.md`.
 2. **Phase 1 — Per-Function Plan (`PLAN.md`)**
-   - Gemini 4 Argon authors a concrete engineering specification containing goals, acceptance criteria, non-goals, confirmed assumptions, material risks, proof commands, and an ordered **per-function implementation matrix** mapping every file and function to its expected observable behavior and covering test.
+   - Gemini 4 Argon authors a concrete, YAGNI-scoped engineering specification containing goals, acceptance criteria, non-goals, confirmed assumptions, material risks, proof commands, and an ordered **per-function implementation matrix** mapping every file and function to its expected observable behavior and covering test—reusing existing codebase utilities and resolving contradictions before review.
 3. **Phase 2 — Independent Plan Approval**
-   - A separate, read-only Claude Opus 5.5 (`High`) instance audits `PLAN.md` against the actual codebase and returns `APPROVED`, `REVISE`, or `BLOCKED` with evidence-backed findings.
+   - A separate, read-only Claude Opus 5.5 (`High`) instance audits `PLAN.md` against the actual codebase in isolation using a critique-first stress test (checking YAGNI, code reuse, contradictions, and implementation readiness) and returns `APPROVED`, `REVISE`, or `BLOCKED` with evidence-backed findings.
    - Once approved, the exact path and `SHA-256` digest of `PLAN.md` are recorded in `PLAN-REVIEW-LOG.md`. Any subsequent edit to the plan invalidates approval and requires re-review.
 4. **Phase 3 — Incremental Implementation & Fresh Per-Change Review**
    - Gemini 4 Hydrogen (`Medium`) implements **one** atomic change from the approved table and runs its named test.

@@ -32,9 +32,15 @@ Name every file and function that will be edited. For a new function, identify i
 
 Order work as individual reviewable changes. A change should normally touch one planned function and its directly related test; if an indivisible change needs more, name its exact files/functions and justify the grouping. Any scope change requires updating and re-approving the plan before implementation.
 
+Before finalizing the plan, enforce these planning gates:
+
+- **YAGNI & codebase reuse:** search the codebase before proposing any new helper, module, abstraction, or configuration option; reuse existing components and reject speculative future-proofing or premature optimization.
+- **Contradiction auditing:** if a requirement contradicts an existing architectural invariant or goal, stop and resolve the contradiction with the user instead of silently patching around it.
+- **Implementation readiness:** make every row unambiguous (exact file path, function/signature, error behavior, and covering test) so the Phase 3 developer executes without making independent design choices.
+
 ## Plan approval
 
-The planner submits the complete plan to a separate, read-only Claude Opus 5.5 high-thinking instance. The reviewer checks every planned file/function, expected behavior, test mapping, assumptions, and acceptance criteria against the repository. It returns:
+The planner submits the complete plan to a separate, read-only Claude Opus 5.5 high-thinking instance. The reviewer evaluates only the supplied plan and repository state—with no planner conversation history—using a critique-first, stress-testing mindset (no default agreement or filler praise). It checks every planned file/function, expected behavior, test mapping, assumptions, acceptance criteria, YAGNI/reuse discipline, contradictions with actual code, and implementation readiness against the repository. It returns:
 
 - Verdict: `APPROVED`, `REVISE`, or `BLOCKED`.
 - Evidence-backed findings with severity, affected plan entry/path, scenario, and required correction.
