@@ -1,5 +1,4 @@
-"""Validate distributable skill metadata, references and provider manifests."""
-import json
+"""Validate distributable skill metadata and references."""
 from pathlib import Path
 import re
 import sys
@@ -33,16 +32,6 @@ def validate(root=ROOT):
             target = link.split("#", 1)[0]
             if target and not (path.parent / target).exists():
                 errors.append(f"{path.relative_to(root)}: missing reference {link}")
-    for folder in (".claude-plugin", ".codex-plugin"):
-        try:
-            manifest = json.loads((root / folder / "plugin.json").read_text(encoding="utf-8"))
-            if manifest.get("name") != "agy-loop" or not manifest.get("version"):
-                errors.append(f"{folder}: missing name/version")
-        except (OSError, ValueError) as exc:
-            errors.append(f"{folder}: {exc}")
-    marketplace = json.loads((root / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
-    if marketplace["plugins"][0]["name"] != "agy-loop":
-        errors.append("Claude marketplace plugin name mismatch")
     if not (root / "skills/agy-loop/scripts/runner.py").is_file():
         errors.append("Missing shared runner")
     return errors
@@ -50,5 +39,5 @@ def validate(root=ROOT):
 
 if __name__ == "__main__":
     failures = validate()
-    print("\n".join(failures) if failures else "Skill metadata, references and manifests passed.")
+    print("\n".join(failures) if failures else "Skill metadata, references and shared runner passed.")
     sys.exit(bool(failures))

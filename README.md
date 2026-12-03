@@ -31,8 +31,6 @@ Instead of allowing a single AI session to draft a vague plan, write hundreds of
 |---|---|---|
 | [`agy-loop`](skills/agy-loop/SKILL.md) | **Primary Workflow:** Antigravity planning, independent plan approval, and one-change-at-a-time implementation & review | Antigravity with Gemini 4 Argon, Gemini 4 Hydrogen, and Claude Opus 5.5 |
 | [`agy-loop-route`](skills/agy-loop-route/SKILL.md) | **Standalone Task Router:** Recommends the right model/role for a task or executes a single scoped handoff | Self-contained instruction skill; CLI required only when delegating |
-| [`codex-review`](skills/codex-review/SKILL.md) | **Legacy Compatibility:** Read-only cross-provider plan review via Claude Code / Codex CLI | Shared Python CLI runner (`Python 3.10+`), Claude Code, and Codex |
-| [`codex-build`](skills/codex-build/SKILL.md) | **Legacy Compatibility:** Delegated build & inspection via Claude Code / Codex CLI | Shared Python CLI runner (`Python 3.10+`), Claude Code, and Codex |
 
 ---
 
@@ -128,8 +126,6 @@ agy-loop-route: Pick a suitable model and have it diagnose this failing test rea
 
 ```text
 AGY-Loop/
-├── .claude-plugin/           # Claude Code plugin & marketplace manifests
-├── .codex-plugin/            # Codex plugin packaging manifest
 ├── assets/                   # SVG visual assets (hero banner & session trace)
 ├── skills/
 │   ├── agy-loop/             # Primary Antigravity workflow skill
@@ -141,13 +137,11 @@ AGY-Loop/
 │   │   │   ├── build.md       # Legacy CLI build reference
 │   │   │   └── runtime.md     # Legacy CLI runtime reference
 │   │   └── scripts/
-│   │       └── runner.py      # Shared CLI runner for legacy compatibility skills
-│   ├── agy-loop-route/       # Standalone model-routing & single-handoff skill
-│   ├── codex-review/         # Legacy Claude Code / Codex CLI review skill
-│   └── codex-build/          # Legacy Claude Code / Codex CLI build skill
+│   │       └── runner.py      # Shared CLI runner utility
+│   └── agy-loop-route/       # Standalone model-routing & single-handoff skill
 ├── legacy/                   # Archived grill-me-codex / grill-with-docs-codex skills
 ├── scripts/
-│   └── validate.py           # Frontmatter, markdown link, and manifest validator
+│   └── validate.py           # Frontmatter and markdown link validator
 └── tests/
     └── test_runner.py        # 37 contract tests using disposable Git repos
 ```
@@ -175,7 +169,7 @@ Every plan produced in Phase 1 must include a structured implementation table wi
 - **`APPROVED`**: No unresolved material defects found for the exact plan hash or change snapshot inspected. Does not cover subsequent edits.
 - **`REVISE`**: Concrete, evidence-backed defects identified. Requires targeted updates and a fresh review round.
 - **`BLOCKED`**: Missing context, unavailable model/mode, or broken environment. Execution halts immediately—never treated as approval.
-- **Legacy CLI Runner Hardening ([`runner.py`](skills/agy-loop/scripts/runner.py))**: For the standalone `codex-review` and `codex-build` compatibility commands, the Python runner enforces `SHA-256` plan binding, stores run artifacts outside the target repository checkout, disables user hooks and external MCP servers during read-only inspections, and verifies complete Git working-tree snapshots.
+- **CLI Runner Hardening ([`runner.py`](skills/agy-loop/scripts/runner.py))**: The shared Python CLI runner enforces `SHA-256` plan binding, stores run artifacts outside the target repository checkout, disables user hooks and external MCP servers during read-only inspections, and verifies complete Git working-tree snapshots.
 
 ---
 
@@ -185,8 +179,8 @@ Every plan produced in Phase 1 must include a structured implementation table wi
 
 - **For the primary `agy-loop` workflow:**
   - **Antigravity** with access to **Gemini 4 Argon** (`High`), **Gemini 4 Hydrogen** (`Medium`), and **Claude Opus 5.5** (`High`).
-- **For legacy CLI compatibility skills (`codex-review`, `codex-build`):**
-  - **Python 3.10+**, **Git**, **Claude Code CLI**, and **Codex CLI**.
+- **For validation, contract tests, and the shared CLI runner (`runner.py`):**
+  - **Python 3.10+** and **Git**.
 
 ### 1. Install in Antigravity (Recommended)
 
@@ -205,16 +199,7 @@ mkdir -p .agent/skills/agy-loop-route
 cp -R /path/to/AGY-Loop/skills/agy-loop-route/. .agent/skills/agy-loop-route/
 ```
 
-### 2. Install for Claude Code or Codex
-
-#### Via Claude Code Plugin Commands
-
-```text
-/plugin marketplace add rafalmadej1/AGY-Loop
-/plugin install agy-loop@agy-loop
-```
-
-#### Manual Skill Copy (macOS / Linux / Windows)
+### 2. Manual Global Skill Copy (macOS / Linux / Windows)
 
 ```bash
 # macOS / Linux — run from the AGY-Loop repository root
@@ -250,16 +235,9 @@ agy-loop this plan in Antigravity, mode=review plan=docs/migration.md log=docs/m
 agy-loop-route: Recommend whether to keep this refactoring on the current model or delegate a read-only architectural review.
 ```
 
-#### Run Legacy CLI Compatibility Commands
-
-```text
-codex-review this existing plan with the legacy CLI workflow
-codex-build this approved work order with the legacy CLI workflow
-```
-
 ### 4. Development & Verification
 
-To validate skill frontmatter, markdown links, plugin manifests, and run the automated contract test suite:
+To validate skill frontmatter, markdown links, and run the automated contract test suite:
 
 ```bash
 python -m pip install -r requirements-dev.txt

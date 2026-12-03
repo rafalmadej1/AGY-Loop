@@ -59,4 +59,4 @@ Run the repository's agreed full proof commands after all changes are individual
 | `inspect` | required | Per-change Opus review; cannot be disabled in this workflow |
 | `proof` / `PROOF_CMD` | From the plan/repository | Final verification command(s) |
 
-The shared CLI runner and `codex-review` / `codex-build` skills are compatibility workflows for Claude Code and Codex. They do not launch Antigravity instances or enforce this model pairing; do not use them as substitutes for these Antigravity gates.
+The shared CLI runner in `scripts/runner.py` is a separate CLI compatibility utility. It does not launch Antigravity instances or enforce this model pairing; do not use it as a substitute for these Antigravity gates.
